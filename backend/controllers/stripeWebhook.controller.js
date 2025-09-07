@@ -11,7 +11,7 @@ export const stripeWebhooks = async (request,response)=>{
         event = stripe.webhooks.constructEvent(request.body,sig,process.env.STRIPE_WEBHOOK_SECRET)
 
     } catch (error) {
-        return res.status(400).send(`Webhook Error: ${error.message}`)
+        return response.status(400).send(`Webhook Error: ${error.message}`)
     }
 
     try {
@@ -32,7 +32,7 @@ export const stripeWebhooks = async (request,response)=>{
                     await User.updateOne({_id:transaction.userId},{$inc:{credits:transaction.credits}})
 
                     //update credit payment status
-                    transactionId.isPaid = true;
+                    transaction.isPaid = true;
                     await transaction.save();
 
                 }
