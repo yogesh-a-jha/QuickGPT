@@ -19,7 +19,7 @@ export const textMessageController = async (req,res)=>{
         }
         const {chatId, prompt} = req.body;
         const chat = await Chat.findOne({userId,_id:chatId})
-        chat.message.push({role:"user",content:prompt, timestamp:Date.now(),
+        chat.messages.push({role:"user",content:prompt, timestamp:Date.now(),
             isImage:false
         })
 
@@ -37,7 +37,7 @@ export const textMessageController = async (req,res)=>{
 
         res.json({success:true,reply})
 
-        chat.message.push(reply)
+        chat.messages.push(reply)
         await chat.save();
 
         await User.updateOne({_id:userId},{$inc:{credits:-1}})
@@ -67,7 +67,7 @@ export const imageMessageController = async (req,res)=>{
         const chat = await Chat.findOne({userId,_id:chatId})
 
         //Push user message
-        chat.message.push({role:"user",content:prompt, timestamp:Date.now(),
+        chat.messages.push({role:"user",content:prompt, timestamp:Date.now(),
             isImage:false})
         
         //Encode the prompt
@@ -99,7 +99,7 @@ export const imageMessageController = async (req,res)=>{
 
        res.json({success:true,reply})
 
-       chat.message.push(reply)
+       chat.messages.push(reply)
        await chat.save();
        await User.updateOne({_id:userId},{$inc:{credits:-2}})
 
